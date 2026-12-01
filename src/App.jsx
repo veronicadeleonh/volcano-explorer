@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react'
+import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import Map from './components/Map'
 import SearchBar from './components/SearchBar'
@@ -17,6 +17,7 @@ import FeedbackDialog from './components/FeedbackDialog'
 import { hasSeenWelcome } from './lib/welcomeSeen'
 import { track } from './lib/analytics'
 import { pathFor, titleFor, parsePath } from './lib/routes'
+import { matchesLayers } from './lib/filters'
 import './App.css'
 
 const HOME_TITLE = document.title
@@ -100,6 +101,15 @@ export default function App() {
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
   }, [applyRoute])
+
+  // Filter panel: how many volcanoes of each type exist, and how many the
+  // current filters leave on the map.
+  const typeCounts = useMemo(() => {
+    const counts = {}
+    for (const v of volcanoes) counts[v.type] = (counts[v.type] ?? 0) + 1
+    return counts
+  }, [volcanoes])
+  const visibleCount = useMemo(() => volcanoes.filter((v) => matchesLayers(v, layers)).length, [volcanoes, layers])
 
   // What's visible right now. While comparing, the volcano and country panels
   // are hidden, so they don't count.
@@ -224,6 +234,9 @@ export default function App() {
           layout. */}
       <VolcanoFilters
         layers={layers}
+        typeCounts={typeCounts}
+        visibleCount={visibleCount}
+        totalCount={volcanoes.length}
         onToggle={handleToggleLayer}
         onSetRecency={handleSetRecency}
         open={mobilePanel === 'volcanoes'}

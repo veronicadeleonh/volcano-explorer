@@ -42,10 +42,10 @@ const RECENCY_FILTERS = [
 ]
 
 const TYPE_FILTERS = [
-  { id: 'typeStratovolcano', label: 'Stratovolcano' },
-  { id: 'typeCaldera',       label: 'Caldera' },
-  { id: 'typeShield',        label: 'Shield' },
-  { id: 'typeSubmarine',     label: 'Submarine' },
+  { id: 'typeStratovolcano', type: 'Stratovolcano', label: 'Stratovolcano' },
+  { id: 'typeCaldera',       type: 'Caldera',       label: 'Caldera' },
+  { id: 'typeShield',        type: 'Shield',        label: 'Shield' },
+  { id: 'typeSubmarine',     type: 'Submarine',     label: 'Submarine' },
 ]
 
 // DOM order = keyboard Tab order (WCAG 2.4.3), so the controls are two separate
@@ -56,7 +56,7 @@ const TYPE_FILTERS = [
 // the @media blocks in LayerControls.css). Which mobile panel is open is lifted to
 // App so opening one closes the other.
 
-export function VolcanoFilters({ layers, onToggle, onSetRecency, open, onToggleOpen }) {
+export function VolcanoFilters({ layers, onToggle, onSetRecency, open, onToggleOpen, typeCounts, visibleCount, totalCount }) {
   return (
     <div className="lc-root">
       <button
@@ -113,6 +113,7 @@ export function VolcanoFilters({ layers, onToggle, onSetRecency, open, onToggleO
           <div className="lc-chips lc-chips-wrap">
             {TYPE_FILTERS.map(f => {
               const on = layers[f.id]
+              const n = typeCounts?.[f.type]
               return (
                 <button
                   key={f.id}
@@ -123,11 +124,25 @@ export function VolcanoFilters({ layers, onToggle, onSetRecency, open, onToggleO
                   onClick={() => { sfx.toggle(!on); onToggle(f.id) }}
                 >
                   {f.label}
+                  {/* Visible "Submarine 1"; spoken as "Submarine 1 volcano". */}
+                  {n !== undefined && (
+                    <>
+                      <span className="lc-chip-count">{n}</span>
+                      <span className="sr-only">{n === 1 ? 'volcano' : 'volcanoes'}</span>
+                    </>
+                  )}
                 </button>
               )
             })}
           </div>
         </div>
+
+        {/* Confirms what the filters did, even when the change is off-screen. It
+            only mounts once the data has loaded, so screen readers announce later
+            changes but not the first fill. */}
+        {totalCount > 0 && (
+          <p className="lc-item lc-status" role="status">Showing {visibleCount} of {totalCount} volcanoes</p>
+        )}
       </div>
     </div>
   )

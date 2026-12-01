@@ -14,6 +14,7 @@ import { tokens } from '../styles/tokens'
 import { statusColor } from '../lib/statusColor'
 import { plateEdges } from '../lib/plateEdges'
 import { prefersReducedMotion } from '../lib/motion'
+import { recencyCutoff } from '../lib/filters'
 
 // Boundary segments that border the given plate code (matches nothing for none).
 const plateEdgeFilter = code => code
@@ -1082,14 +1083,9 @@ export default function Map({ token, volcanoes, selected, compareList = [], onSe
         ? ['==', ['get', 'type'], '__none__']  // match nothing
         : ['match', ['get', 'type'], activeTypes, true, false]
 
-    // Eruption dates in the dataset are year-only, so "6 months" and "1 year"
-    // are approximated at year granularity: 6m -> this calendar year,
-    // 1y -> this year or last.
-    const currentYear = new Date().getFullYear()
-    const RECENCY_CUTOFF = { '6m': currentYear, '1y': currentYear - 1 }
-    const recentFilter = layers.recencyFilter && layers.recencyFilter !== 'all'
-      ? ['>=', ['get', 'last_eruption'], RECENCY_CUTOFF[layers.recencyFilter]]
-      : null
+    // Year-only dates, so the cutoff is approximate (see lib/filters.js).
+    const cutoff = recencyCutoff(layers.recencyFilter)
+    const recentFilter = cutoff !== null ? ['>=', ['get', 'last_eruption'], cutoff] : null
 
     // The Last Eruption filter (6 months / 1 year) only makes sense for
     // Active volcanoes -- a Dormant one, by definition, hasn't erupted

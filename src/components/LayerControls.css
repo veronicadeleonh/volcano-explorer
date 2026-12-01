@@ -15,6 +15,8 @@
 }
 
 .lc-wrap-left  { left: 16px; bottom: auto; top: 20px; }
+/* Keeps the panel from growing under the search box when the type chips carry counts; they wrap instead. */
+@media (min-width: 901px) { .lc-wrap-left { max-width: 360px; } }
 .lc-wrap-right { left: 16px; }
 
 .lc-item {
@@ -208,6 +210,17 @@
 
 .lc-chips-wrap {
   flex-wrap: wrap;
+}
+
+/* Number of volcanoes of that type, next to the chip's name. */
+.lc-chip-count { font-weight: var(--font-weight-regular); font-variant-numeric: tabular-nums; }
+
+/* "Showing X of Y volcanoes", under the filters. */
+.lc-status {
+  margin: 0;
+  padding: var(--space-6) var(--space-12);
+  font-size: var(--font-size-11);
+  color: var(--color-text-muted);
 }
 
 .lc-chip-type {
