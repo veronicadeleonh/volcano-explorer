@@ -2401,5 +2401,150 @@
         "description": "Continued explosive activity following the 2023 eruption sequence. Alert level maintained at the highest status."
       }
     ]
+  },
+  {
+    "id": 79,
+    "name": "Kavachi",
+    "country": "Solomon Islands",
+    "region": "Solomon Sea",
+    "lat": -8.994,
+    "lon": 157.973,
+    "elevation": -20,
+    "type": "Submarine",
+    "status": "Active",
+    "last_eruption": 2021,
+    "wikipedia": "https://en.wikipedia.org/wiki/Kavachi",
+    "image": null,
+    "eruptions": [
+      {
+        "year": 1978,
+        "vei": 2,
+        "description": "Weak explosions threw ash, scoria, bombs and blocks from the central vent."
+      },
+      {
+        "year": 1991,
+        "vei": 2,
+        "description": "Explosive activity lasting from May to September."
+      },
+      {
+        "year": 2014,
+        "vei": 1,
+        "description": "Eruption seen in satellite imagery, the last one with an assigned VEI. A new eruptive period began in October 2021, mostly discolored-water plumes."
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "name": "Home Reef",
+    "country": "Tonga",
+    "region": "Pacific Ocean",
+    "lat": -18.991,
+    "lon": -174.763,
+    "elevation": -10,
+    "type": "Submarine",
+    "status": "Active",
+    "last_eruption": 2022,
+    "wikipedia": "https://en.wikipedia.org/wiki/Home_Reef",
+    "image": null,
+    "eruptions": [
+      {
+        "year": 1984,
+        "vei": 3,
+        "description": "Plume about 12 km high, a temporary island about 1,500 m long and a large pumice raft."
+      },
+      {
+        "year": 2006,
+        "vei": 2,
+        "description": "Island-forming eruption. Pumice rafts reached Fiji and, by March 2007, the Australian coast."
+      },
+      {
+        "year": 2022,
+        "vei": 2,
+        "description": "New island-forming eruption that began on 10 September. The island rose about 15 m above sea level."
+      }
+    ]
+  },
+  {
+    "id": 81,
+    "name": "Monowai",
+    "country": "New Zealand",
+    "region": "Kermadec Arc",
+    "lat": -25.89,
+    "lon": -177.19,
+    "elevation": -60,
+    "type": "Submarine",
+    "status": "Active",
+    "last_eruption": 2014,
+    "wikipedia": "https://en.wikipedia.org/wiki/Monowai_Seamount",
+    "image": null,
+    "eruptions": [
+      {
+        "year": 2011,
+        "vei": 0,
+        "description": "Explosive eruptions over about five days, detected by hydroacoustic stations across the Pacific."
+      },
+      {
+        "year": 2012,
+        "vei": 0,
+        "description": "Eruptive activity recorded by seismographs on Rarotonga in August."
+      },
+      {
+        "year": 2014,
+        "vei": 1,
+        "description": "Explosive eruptions noticed from a research ship in January, with more detected in October and November."
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "name": "West Mata",
+    "country": "Tonga",
+    "region": "Lau Basin",
+    "lat": -15.1,
+    "lon": -173.75,
+    "elevation": -1174,
+    "type": "Submarine",
+    "status": "Active",
+    "last_eruption": 2009,
+    "wikipedia": "https://en.wikipedia.org/wiki/West_Mata",
+    "image": null,
+    "eruptions": [
+      {
+        "year": 2009,
+        "vei": 0,
+        "description": "Observed directly by ROV in May 2009 at about 1,200 m depth, then the deepest submarine eruption ever witnessed."
+      }
+    ]
+  },
+  {
+    "id": 83,
+    "name": "Axial Seamount",
+    "country": "USA",
+    "region": "Juan de Fuca Ridge",
+    "lat": 45.92,
+    "lon": -130.0,
+    "elevation": -1410,
+    "type": "Submarine",
+    "status": "Active",
+    "last_eruption": 2015,
+    "wikipedia": "https://en.wikipedia.org/wiki/Axial_Seamount",
+    "image": null,
+    "eruptions": [
+      {
+        "year": 1998,
+        "vei": 0,
+        "description": "First recorded eruption: about 8,200 earthquakes detected by hydroacoustic arrays and 3.2 m of seafloor subsidence."
+      },
+      {
+        "year": 2011,
+        "vei": 0,
+        "description": "About 99 million cubic meters of lava erupted in April, discovered during an ROV dive in July."
+      },
+      {
+        "year": 2015,
+        "vei": 0,
+        "description": "Detected live by the cabled seafloor observatory. Lava flows up to 127 m thick were confirmed by ROV in August."
+      }
+    ]
   }
 ]
