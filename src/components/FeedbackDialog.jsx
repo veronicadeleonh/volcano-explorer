@@ -77,7 +77,6 @@ function OptionList({ options, selected, onToggle, other, onOther, otherLabel })
 }
 
 export default function FeedbackDialog({ onClose, demo = false }) {
-  const dialogRef = useDrawerFocus(onClose, { trap: false }) // non-modal: Tab can leave, the map stays usable
   const headingRef = useRef(null)
   const firstRatingRef = useRef(null)
   const thanksRef = useRef(null)
@@ -96,6 +95,15 @@ export default function FeedbackDialog({ onClose, demo = false }) {
   const [website, setWebsite] = useState('') // honeypot: real people never fill it
   const [ratingError, setRatingError] = useState(false)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
+
+  // Every way out (the X, Escape, the thank-you button) goes through here. Leaving
+  // before sending is counted, with the question reached and whether a rating
+  // was given, so we can tell a dismissed card from an ignored one.
+  const dismiss = () => {
+    if (!demo && status !== 'sent' && status !== 'sending') track('feedback_dismissed', { step, rated: rating !== null })
+    onClose()
+  }
+  const dialogRef = useDrawerFocus(dismiss, { trap: false }) // non-modal: Tab can leave, the map stays usable
 
   // After a step change, focus moves to the new question so screen readers
   // announce it; after sending, to the thank-you heading.
@@ -158,7 +166,7 @@ export default function FeedbackDialog({ onClose, demo = false }) {
     else send()
   }
 
-  const close = () => { sfx.uiClick(); onClose() }
+  const close = () => { sfx.uiClick(); dismiss() }
   const sending = status === 'sending'
   const n = step
   const last = step === LAST
