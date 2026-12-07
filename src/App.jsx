@@ -168,7 +168,7 @@ export default function App() {
     }
     setSelected(volcano)
     setSelectedCountry(null)
-    if (volcano) { track('volcano_opened'); setFlyTo({ lon: volcano.lon, lat: volcano.lat }) }
+    if (volcano) { track('volcano_opened', { name: volcano.name }); setFlyTo({ lon: volcano.lon, lat: volcano.lat }) }
   }
 
   const handleCountryClick = useCallback((country) => {
